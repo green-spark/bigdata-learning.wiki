@@ -1,5 +1,5 @@
 Big Data Course Syllabus 
-<<taken from various sources and compiled -- just to serve as a skeleton for what we are going to learn>>
+<taken from sources in internet and compiled -- just to serve as a skeleton for what we are going to learn (not intend to any copyright infringements)>
 
 **Introduction to Hadoop and Big Data: **
 *  What is Big Data. 
