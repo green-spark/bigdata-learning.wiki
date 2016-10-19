@@ -1,7 +1,7 @@
 #Big Data Course Syllabus#
 This is taken from sources in internet and compiled -- just to serve as a skeleton for what we are going to learn (not intend to any copyright infringements.
 
-**Introduction to Hadoop and Big Data: **
+**Introduction to Hadoop and Big Data:**
 *  What is Big Data. 
 *  What are the challenges for processing big data? 
 *  What technologies support big data? 
