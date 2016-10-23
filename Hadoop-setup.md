@@ -1,6 +1,6 @@
 # Single cluster
 
-## Virtual Box = Ubuntu 16.04
+## Virtual Box + Ubuntu 16.04
 
 * Download and install [Virtual Box](https://www.virtualbox.org/)
 * Download [Ubuntu](https://www.ubuntu.com/download/desktop)and setup in the virtual box. A RAM of 4096 MB (4 GB) and a fixed hard disk storage of 16 GB is sufficient for the 'Single Cluster' setup for our learning
