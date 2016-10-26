@@ -237,9 +237,10 @@ Stop the daemons in below order.
   hduser@VirtualBox:~$ stop-dfs.sh
 
 The above daemons activity can be checked from the UI below.
- link:http://localhost:50070[HDFS]
- link:http://localhost:8088[Yarn]
- link:http://localhost:19888[Job history server]
+
+ * link:http://localhost:50070[HDFS]
+ * link:http://localhost:8088[Yarn]
+ * link:http://localhost:19888[Job history server]
 
 === References: 
 
