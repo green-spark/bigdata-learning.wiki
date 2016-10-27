@@ -5,7 +5,7 @@
 * Download and install link:http://www.vmware.com/products/player/playerpro-evaluation.html[VMWare player]
 * Download link:https://www.ubuntu.com/download/desktop[Ubuntu] and setup in the VMWare player. A RAM of 4096 MB (4 GB) and a fixed hard disk storage of 16 GB is sufficient for the 'Single Cluster' setup for our learning.
 
-IMPORTANT: Windows PCs were having problems in supporting 64 Bit Ubuntu desktop client. Please try with 32 Bit desktop client version.
+IMPORTANT: Windows PCs were having problems in supporting 64 Bit Ubuntu desktop client. Please try with 32 Bit desktop client version. Remeber to choose 32 Bit JDK if you are choosing 32 Bit OS.
 
 Inside the VM follow the instructions below. These instructions are for NOT specific to VM setup.
 
