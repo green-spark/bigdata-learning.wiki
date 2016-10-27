@@ -177,6 +177,10 @@ Edit hdfs-site.xml as below:
 
 ==== mapred-site.xml
   
+Copy the mapred-site.xml.template into mapred-site.xml as below:
+
+ hduser@VirtualBox:~$ cp /usr/local/hadoop-conf/mapred-site.xml.template /usr/local/hadoop-conf/mapred-site.xml
+
 Edit mapred-site.xml as below:
 
   hduser@VirtualBox:~$ vi /usr/local/hadoop-conf/mapred-site.xml
