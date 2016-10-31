@@ -166,6 +166,14 @@ Save the file and execute below command to re-load the environment variables.
 
    hduser@ubuntu:~$ source ~/.bashrc
 
+Edit the hadoop-env.sh
+
+  hduser@ubuntu:~$ vi /usr/local/hadoop-conf/hadoop-env.sh
+
+append below line at the end of file:
+
+export JAVA_HOME=/home/hduser/apps/jdk_for_hadoop
+
 === core-site.xml
 
 Edit the core-site.xml as below and add the configuration:
