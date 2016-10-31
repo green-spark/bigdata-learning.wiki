@@ -47,23 +47,53 @@ should display something like '/usr/bin/ssh'
 
 should display something like '/usr/sbin/sshd'
 
-=== Install JDK:
+=== Setup JDK:
+We can setup JDK for Hadoop in 2 ways.
+
+ . Install a separate JDK for Hadoop so that it won't interfere with system wide settings. (recommended)
+ . Use the existing installation of JDK
+
+==== Install JDK:
 
 We are going to setup JDK within the user's home directory so that it will not interfere with system wide settings.
-Choose your desired version of JDK for your current platform (64 or 32 bit). I have tested Hadoop 2.7.3 with JDK 8 and it is working with no major issues(so far).
+Choose your desired version of JDK for your current platform (64 or 32 bit). We have chosen 'jdk-8u112-linux-i586.tar.gz' as we are having a 32 bit Ubuntu OS. I have tested Hadoop 2.7.3 with JDK 8 and it is working with no major issues(so far). We will create a symlink as part of the instruction.
 
    hduser@ubuntu:~$ mkdir /home/hduser/apps
    hduser@ubuntu:~$ cd /home/hduser/apps/
-   hduser@ubuntu:~$ wget --no-cookies --no-check-certificate --header "Cookie: oraclelicense=accept-securebackup-cookie" "http://download.oracle.com/otn-pub/java/jdk/8u112-b15/jdk-8u112-linux-i586.tar.gz" 
+   hduser@ubuntu:~$ wget --no-cookies --no-check-certificate --header \
+                    "Cookie: oraclelicense=accept-securebackup-cookie" \
+                    "http://download.oracle.com/otn-pub/java/jdk/8u112-b15/jdk-8u112-linux-i586.tar.gz" 
    hduser@ubuntu:~$ tar  zxvf  jdk-8u112-linux-i586.tar.gz 
    hduser@ubuntu:~$ rm  jdk-8u112-linux-i586.tar.gz 
    hduser@ubuntu:~$ cd ~   
+   hduser@ubuntu:~$ ln -s  /home/hduser/apps/jdk1.8.0_112   /home/hduser/apps/jdk_for_hadoop
+
+Follow: <<setup-java_home,Setup Java Home>>
+
+==== Setup existing SDK
+If you have decided to use a installed java, please follow the steps below. Find the java location by below commands.
+We then create a symlink to the existing jdk.
+
+  hduser@ubuntu:~$ which javac
+  /usr/bin/javac
+  hduser@ubuntu:~$ readlink -f /usr/bin/javac
+  /usr/lib/jvm/java-8-oracle/bin/javac
+  hduser@ubuntu:~$ readlink -f /usr/lib/jvm/java-8-oracle/bin/javac
+  /usr/lib/jvm/java-8-oracle/bin/javac
+  hduser@ubuntu:~$ cd ~   
+  hduser@ubuntu:~$ ln -s  /home/hduser/apps/jdk1.8.0_112   /home/hduser/apps/jdk_for_hadoop
+
+Use readlink repeatedly with previous response until there is no links i.e no output from the command or same output repeated. 
+
+Follow: <<setup-java_home,Setup Java Home>>
+
+==== Setup JAVA_HOME
    
 Edit the ~/.bashrc file and append the below content to the end of the file.
 
   hduser@ubuntu:~$ vi ~/.bashrc
 
-   export JAVA_HOME=/home/hduser/apps/jdk1.8.0_112
+   export JAVA_HOME=/home/hduser/apps/jdk_for_hadoop
    export PATH=$JAVA_HOME/bin:$PATH
 
 Save the file and execute below command to re-load the environment variables.
@@ -135,26 +165,6 @@ Edit the ~/.bashrc file and append the below content to the end of the file.
 Save the file and execute below command to re-load the environment variables.
 
    hduser@ubuntu:~$ source ~/.bashrc
-
-
-If you have decided to use a installed java, please follow the steps below. Find the java location by below commands.
-
-  hduser@ubuntu:~$ which javac
-  /usr/bin/javac
-  hduser@ubuntu:~$ readlink -f /usr/bin/javac
-  /usr/lib/jvm/java-8-oracle/bin/javac
-  
-Edit hadoop-env.sh to include JAVA_HOME
-
-  hduser@ubuntu:~$ vi /usr/local/hadoop-conf/hadoop-env.sh
-
-append below line at the end of file:
-
-  export JAVA_HOME=/home/hduser/apps/jdk1.8.0_112
-  
-or (based on your choice)
-
-  export JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
 === core-site.xml
 
